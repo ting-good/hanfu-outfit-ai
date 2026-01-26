@@ -1,0 +1,120 @@
+[
+  {
+    "item_id": "c_001",
+    "name": "月华流照·新中式汉服套装",
+    "is_hanfu": true,
+    "category": "外套",
+    "sub_category": "披风",
+    "color": ["浅蓝", "深蓝", "白", "金"],
+    "material": ["薄纱", "织锦"],
+    "describe": "整体为一套复原与创新结合的汉服风格服饰：外层为浅蓝色半透明广袖披风，饰有白色玉兰与金色月相（新月、满月）刺绣；内搭白色立领中衣，领缘及前襟有银线云纹与星纹刺绣；下身为深蓝色马面裙，裙襕以金线绣出波浪、祥云、玉兰与弯月图案，具典型明代马面裙结构特征。头戴仿唐宋式发髻配白羽、花钿、步摇等发饰，手持卷轴，整体呈现清雅仙逸的'月神'意象，属现代新中式汉服设计。",
+    "outer_detail": {
+      "outer_type": "披风",
+      "collar_type": "无领（覆于内衫之上）",
+      "thickness": "薄",
+      "closure": "无闭合（开放式披挂）"
+    },
+    "bottom_detail": {
+      "bottom_type": "裙",
+      "waist_type": "高腰",
+      "length": "及踝",
+      "skirt_structure": "马面"
+    },
+    "hanfu_detail": {
+      "dynasty_style": "明+现代新中式",
+      "fabric_craft": ["刺绣", "织锦"],
+      "pattern_theme": ["月相", "玉兰", "云纹", "星纹", "海浪"]
+    },
+    "culture_links": [
+      {
+        "title": "马面裙",
+        "summary": "明代典型女裙形制，前后裙门平整如'马面'，两侧打褶，兼具礼仪性与实用性"
+      },
+      {
+        "title": "月相纹样",
+        "summary": "传统天文意象，象征阴晴圆缺与时间流转，常见于道教服饰与文人雅士器物"
+      }
+    ]
+  },
+  {
+    "item_id": "c_002",
+    "name": "青玉案·立领斜襟长衫",
+    "is_hanfu": true,
+    "category": "上衣",
+    "sub_category": "长衫",
+    "color": ["竹青", "月白", "墨绿"],
+    "material": ["棉麻", "丝绸"],
+    "describe": "竹青色立领斜襟长衫，采用传统右衽设计，领口与襟缘以月白色绸缎包边，胸前有精致的翠竹刺绣。面料为棉麻混纺，内衬为丝绸，既有棉麻的透气性又有丝绸的顺滑感。衣长及膝，袖口收窄，整体设计简洁大方，适合日常穿着。",
+    "top_detail": {
+      "collar_type": "立领",
+      "closure": "右衽盘扣",
+      "sleeve_type": "直袖",
+      "length": "及膝"
+    },
+    "hanfu_detail": {
+      "dynasty_style": "现代新中式",
+      "fabric_craft": ["刺绣", "镶边"],
+      "pattern_theme": ["翠竹", "云纹"]
+    },
+    "culture_links": [
+      {
+        "title": "右衽",
+        "summary": "中国传统服饰的基本特征，衣襟向右掩，区别于其他民族服饰的重要标志"
+      }
+    ]
+  },
+  {
+    "item_id": "c_003",
+    "name": "墨韵·改良马面裙",
+    "is_hanfu": true,
+    "category": "下装",
+    "sub_category": "马面裙",
+    "color": ["墨黑", "银灰"],
+    "material": ["缎面", "棉衬"],
+    "describe": "墨黑色改良马面裙，采用现代剪裁工艺，裙门较传统马面裙略窄，便于日常行走。裙身有暗纹银灰色云纹，光线照射下若隐若现。内衬为棉质，穿着舒适。裙长及踝，适合搭配各种中式上衣。",
+    "bottom_detail": {
+      "bottom_type": "裙",
+      "waist_type": "高腰",
+      "length": "及踝",
+      "skirt_structure": "马面",
+      "pleats": "百褶"
+    },
+    "hanfu_detail": {
+      "dynasty_style": "现代改良",
+      "fabric_craft": ["暗纹", "镶边"],
+      "pattern_theme": ["云纹", "水纹"]
+    }
+  },
+  {
+    "item_id": "c_004",
+    "name": "瑞鹤·刺绣对襟外套",
+    "is_hanfu": false,
+    "category": "外套",
+    "sub_category": "对襟外套",
+    "color": ["赤红", "金黄", "玄黑"],
+    "material": ["羊毛", "织锦缎"],
+    "describe": "赤红色对襟中式外套，采用传统对襟设计，领口、袖口和下摆以黑色织锦缎镶边。胸前有金色仙鹤与祥云刺绣，寓意吉祥长寿。面料为羊毛混纺，保暖性好，适合春秋季穿着。",
+    "outer_detail": {
+      "outer_type": "外套",
+      "collar_type": "方领",
+      "thickness": "中等",
+      "closure": "对襟盘扣"
+    }
+  },
+  {
+    "item_id": "c_005",
+    "name": "素雪·立领盘扣衬衫",
+    "is_hanfu": false,
+    "category": "上衣",
+    "sub_category": "衬衫",
+    "color": ["素白", "浅灰"],
+    "material": ["棉", "亚麻"],
+    "describe": "素白色新中式衬衫，采用传统立领和盘扣设计，但剪裁为现代衬衫版型。面料为棉麻混纺，透气舒适。胸前有暗纹梅花图案，体现中式含蓄美。适合日常通勤或半正式场合。",
+    "top_detail": {
+      "collar_type": "立领",
+      "closure": "盘扣",
+      "sleeve_type": "标准袖",
+      "length": "常规"
+    }
+  }
+]

@@ -5,8 +5,17 @@ from sentence_transformers import SentenceTransformer
 from typing import List, Dict, Any
 import warnings
 import os
+from pathlib import Path
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 warnings.filterwarnings('ignore')
 
+BASE_DIR = Path(__file__).resolve().parent
+DEFAULT_EMBEDDING_MODEL_PATH = os.getenv(
+    "EMBEDDING_MODEL_PATH",
+    str(BASE_DIR / "paraphrase-multilingual-MiniLM-L12-v2")
+)
 
 class FashionVectorIndexer:
     """中式穿搭知识库向量化索引器"""
@@ -134,7 +143,7 @@ def main():
     parser.add_argument('--output', type=str, default='vector_db',
                        help='输出目录路径')
     parser.add_argument('--model', type=str, 
-                       default="E:\MyLearn\AIclothes\paraphrase-multilingual-MiniLM-L12-v2",
+                       default=DEFAULT_EMBEDDING_MODEL_PATH,
                        help='使用的嵌入模型名称或路径')
     
     args = parser.parse_args()

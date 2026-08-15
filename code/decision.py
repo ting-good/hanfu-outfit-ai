@@ -1,27 +1,38 @@
 import json
+import os
+from pathlib import Path
 import numpy as np
 import faiss
 from sentence_transformers import SentenceTransformer
 from typing import List, Dict, Any
 from zai import ZhipuAiClient as ZhipuAI
+from dotenv import load_dotenv
 import warnings
 
 warnings.filterwarnings('ignore')
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
 # ==================== 参数配置区 ====================
 # 请根据需要修改以下参数
+BASE_DIR = Path(__file__).resolve().parent
 
 # 向量数据库路径
-VECTOR_DB_PATH = "vector_db"
+VECTOR_DB_PATH = os.getenv("FASHION_VECTOR_DB_PATH", str(BASE_DIR / "vector_db"))
 
 # 智谱AI API密钥
-ZHIPU_API_KEY = "d72603fef30149089cf8e47a36d20c73.BuBgpPXOAUOcBbY3"
+ZHIPU_API_KEY = os.getenv("ZHIPU_API_KEY", "")
 
 # 模型名称
-MODEL_NAME = "glm-4.7-flash"
+MODEL_NAME = os.getenv("ZHIPU_MODEL", "glm-4.7-flash")
 
 # 用户衣橱文件路径
-USER_CLOSET_PATH = "user_closet.json"
+USER_CLOSET_PATH = os.getenv("USER_CLOSET_PATH", str(BASE_DIR / "user_closet.json"))
+
+# 文本向量模型路径
+EMBEDDING_MODEL_PATH = os.getenv(
+    "EMBEDDING_MODEL_PATH",
+    str(BASE_DIR / "paraphrase-multilingual-MiniLM-L12-v2")
+)
 
 # ==================== 示例数据 ====================
 # 天气数据（来自open-meteo API)
@@ -71,7 +82,7 @@ def get_weather_season(temperature_min: float) -> str:
 
 # ==================== 向量数据库类 ====================
 class FashionVectorDatabase:
-    def __init__(self, model_name="E:\MyLearn\AIclothes\paraphrase-multilingual-MiniLM-L12-v2"):
+    def __init__(self, model_name: str = EMBEDDING_MODEL_PATH):
         self.model = SentenceTransformer(model_name)
         self.dimension = self.model.get_sentence_embedding_dimension()
         self.index = None
@@ -139,6 +150,8 @@ class FashionVectorDatabase:
 # ==================== LLM决策类 ====================
 class FashionLLMAdvisor:
     def __init__(self, api_key: str, model: str = "glm-4"):
+            if not api_key:
+                raise RuntimeError("请先设置环境变量 ZHIPU_API_KEY")
             self.client = ZhipuAI(api_key=api_key)
             self.model = model
     
@@ -265,7 +278,7 @@ class FashionLLMAdvisor:
                     {"role": "user", "content": user_message}
                 ],
                 temperature=0.7,
-                max_tokens=4000,
+                max_tokens=10000,
             )
             
             return response.choices[0].message.content if response.choices else "生成推荐失败"

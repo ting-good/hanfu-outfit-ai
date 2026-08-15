@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments and local config
+.venv/
+venv/
+env/
+.env
+*.env
+
+# Local caches
+.cache/
+.cache.sqlite
+code/.cache.sqlite
+
+# Generated outputs
+code/detailed_recommendation.md
+code/weather_data_today.json
+code/clothing_analysis_result.json
+
+# Generated vector database and local model weights
+code/vector_db/
+code/paraphrase-multilingual-MiniLM-L12-v2/
+
+# Local backup / duplicate scripts
+code/*(*).py
+
+# Office temporary files
+~$*.docx
+*.docx

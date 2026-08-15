@@ -1,0 +1,10 @@
+faiss-cpu==1.8.0.post1
+numpy==1.24.4
+openai==2.15.0
+openmeteo_requests==1.7.5
+pandas==2.0.3
+python-dotenv==1.0.1
+requests_cache==1.2.1
+retry_requests==2.0.0
+sentence_transformers==3.2.1
+zai==0.0.2

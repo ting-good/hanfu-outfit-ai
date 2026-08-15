@@ -3,15 +3,20 @@ import re
 import time
 import os
 import http.client
+from pathlib import Path
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
 # ==================== 1. 配置部分 ====================
 CONFIG = {
-    "api_key": "sk-Jt0SrBlgc1fhk02RUoj052oXxFGLW7juyHVqOBxauzNv3pP9", 
-    "api_host": "api.chatanywhere.tech",
-    "api_endpoint": "/v1/chat/completions",
-    "data_file": "test_data.txt",
-    "output_file": "test_rules.json",
-    "delay_between_requests": 1.0,  # 请求间隔(秒)
+    "api_key": os.getenv("OPENAI_COMPAT_API_KEY", ""),
+    "api_host": os.getenv("OPENAI_COMPAT_API_HOST", "api.chatanywhere.tech"),
+    "api_endpoint": os.getenv("OPENAI_COMPAT_API_ENDPOINT", "/v1/chat/completions"),
+    "model": os.getenv("OPENAI_COMPAT_MODEL", "gpt-3.5-turbo"),
+    "data_file": os.getenv("KNOWLEDGE_SOURCE_FILE", "test_data.txt"),
+    "output_file": os.getenv("KNOWLEDGE_OUTPUT_FILE", "test_rules.json"),
+    "delay_between_requests": float(os.getenv("API_DELAY_SECONDS", "1.0")),  # 请求间隔(秒)
 }
 
 # ==================== 2. 文本处理模块 ====================
@@ -36,6 +41,8 @@ def split_text_into_chunks(text):
 # ==================== 3. HTTP API处理模块 ====================
 def call_deepseek_api(text_chunk):
     """使用http.client调用API提取结构化信息"""
+    if not CONFIG["api_key"]:
+        raise RuntimeError("请先设置环境变量 OPENAI_COMPAT_API_KEY")
     
     system_prompt = """
     你是一个专业的时尚分析师，请从用户的穿搭建议中提取结构化信息。有些信息可能无法显式提取，还请你根据文本进行理解和总结。例如：“跨年夜”就表示是冬天
@@ -67,7 +74,7 @@ def call_deepseek_api(text_chunk):
         
         # 准备请求数据
         payload = json.dumps({
-            "model": "gpt-3.5-turbo",  
+            "model": CONFIG["model"],
             "messages": [
                 {
                     "role": "system",

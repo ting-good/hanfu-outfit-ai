@@ -1,0 +1,64 @@
+{
+  "item_id": "c_001",
+  "name": "浅绿绣龙纹比甲配米黄马面裙",
+  "is_hanfu": true,
+  "category": "上衣",
+  "sub_category": "比甲",
+  "color": [
+    "浅绿色",
+    "米黄色",
+    "白色",
+    "金红彩绣"
+  ],
+  "material": [
+    "丝绸",
+    "织锦"
+  ],
+  "image_url": "",
+  "describe": "上身为浅绿色对襟短比甲，前襟饰有精美龙凤云纹刺绣，采用盘扣闭合；内搭白色交领中衣；下着米黄色马面裙，裙门及裙摆处绣有楼阁仙鹤祥云纹样，整体为明代风格汉服组合，属新中式复原款。",
+  "top_detail": {
+    "neckline": "对襟",
+    "sleeve_type": "广袖",
+    "length": "短款",
+    "fit": "宽松"
+  },
+  "bottom_detail": {
+    "bottom_type": "裙",
+    "waist_type": "高腰",
+    "length": "及踝",
+    "skirt_structure": "马面"
+  },
+  "outer_detail": {
+    "outer_type": "比甲",
+    "collar_type": "对襟",
+    "thickness": "薄",
+    "closure": "扣子"
+  },
+  "dress_detail": null,
+  "hanfu_detail": {
+    "dynasty_style": "明",
+    "fabric_craft": [
+      "刺绣"
+    ],
+    "pattern_theme": [
+      "龙凤",
+      "云纹",
+      "楼阁",
+      "仙鹤"
+    ]
+  },
+  "culture_links": [
+    {
+      "title": "比甲",
+      "summary": "明代女性常穿的无袖对襟短外套，多用于搭配襦裙，体现端庄与层次感。"
+    },
+    {
+      "title": "马面裙",
+      "summary": "明代典型裙式，前后有光面‘马面’，两侧打褶，便于行走且显雍容。"
+    },
+    {
+      "title": "龙凤纹刺绣",
+      "summary": "传统吉祥纹样，象征尊贵与祥瑞，明代贵族服饰常见装饰元素。"
+    }
+  ]
+}

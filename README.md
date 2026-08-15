@@ -54,39 +54,6 @@
     └── decision输出格式.md            # 推荐输出格式说明
 ```
 
-## 建议上传到 GitHub 的文件
-
-建议上传：
-
-- `README.md`
-- `.gitignore`
-- `.env.example`
-- `code/requirements.txt`
-- `code/clothes.py`
-- `code/weather.py`
-- `code/knowledge_base.py`
-- `code/vectorize_konwledge.py`
-- `code/decision.py`
-- `code/decision_dialog.py`
-- `code/API_DOCUMENTATION.md`
-- `code/智能穿搭推荐系统.md`
-- `code/服装api.md`
-- `code/decision输出格式.md`
-- `code/user_closet.json`、`code/clothing1.json`、`code/clothing2.json` 等脱敏示例数据
-- `code/test_data.txt`、`code/test_rules.json`、`code/fashion_rules.json` 等可公开的数据样例
-
-不建议上传：
-
-- `.env` 或任何真实 API Key
-- `code/paraphrase-multilingual-MiniLM-L12-v2/` 本地模型权重
-- `code/vector_db/` 生成的 FAISS 向量库
-- `code/.cache.sqlite`、`.cache/` 等缓存
-- `code/detailed_recommendation.md`、`code/weather_data_today.json`、`code/clothing_analysis_result.json` 等运行输出
-- `code/decision_dialog(4).py` 等本地备份文件
-- 比赛计划书、技术报告模板等 `.docx` 材料
-
-如果 `data.txt`、`fashion_rules.json` 或其他规则数据来自第三方文章、平台内容或未授权资料，上传公开仓库前应先确认版权来源；无法确认时建议只保留少量自造样例数据。
-
 ## 环境准备
 
 建议使用 Python 3.10+。
